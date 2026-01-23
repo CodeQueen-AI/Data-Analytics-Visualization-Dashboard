@@ -1,338 +1,135 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
   <head>
-    <meta charset="UTF-8" />
     <title>EDA Dashboard</title>
 
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
     <style>
-      :root {
-        --primary: #4f46e5; /* indigo */
-        --secondary: #6366f1;
-        --bg: #f4f6fb;
-        --card: #ffffff;
-        --text-dark: #1f2937;
-        --text-light: #6b7280;
-        --border: #e5e7eb;
-        --radius: 14px;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
       body {
-        margin: 0;
-        padding: 40px 20px;
-        font-family: "Poppins", sans-serif;
-        background: linear-gradient(135deg, #eef2ff, #f8fafc);
-        color: var(--text-dark);
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #e3f2fd, #f4f6f9);
+        margin: 30px;
       }
 
-      .container {
-        max-width: 1200px;
-        margin: auto;
-      }
-
-      /* Header */
-      .header {
-        text-align: center;
-        margin-bottom: 40px;
-      }
-
-      .header h1 {
-        font-size: 34px;
-        font-weight: 700;
-        margin-bottom: 8px;
-        background: linear-gradient(90deg, var(--primary), var(--secondary));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      .header p {
-        color: var(--text-light);
-        font-size: 15px;
-      }
-
-      /* Cards */
       .card {
-        background: var(--card);
-        border-radius: var(--radius);
-        padding: 28px;
-        margin-bottom: 32px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
-        border: 1px solid var(--border);
-      }
-
-      .card h2 {
-        font-size: 20px;
-        font-weight: 600;
-        margin-bottom: 18px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .card h3 {
-        font-size: 16px;
-        margin-top: 24px;
-        margin-bottom: 10px;
-        font-weight: 600;
-        color: var(--primary);
-      }
-
-      /* Upload Form */
-      .upload-box {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 20px;
-        align-items: end;
-      }
-
-      label {
-        font-size: 13px;
-        font-weight: 500;
-        margin-bottom: 6px;
-        display: block;
-        color: var(--text-light);
-      }
-
-      input[type="file"],
-      input[type="text"] {
-        width: 100%;
-        padding: 10px 12px;
+        background: #ffffff;
+        padding: 25px;
+        margin-bottom: 30px;
         border-radius: 10px;
-        border: 1px solid var(--border);
-        font-family: "Poppins", sans-serif;
-        font-size: 14px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+        border-top: 6px solid #3498db;
       }
 
-      input:focus {
-        outline: none;
-        border-color: var(--primary);
-      }
-
-      button {
-        padding: 12px 18px;
-        border-radius: 12px;
-        border: none;
-        font-family: "Poppins", sans-serif;
-        font-size: 14px;
-        font-weight: 600;
-        cursor: pointer;
-        background: linear-gradient(135deg, var(--primary), var(--secondary));
-        color: white;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
-
-      button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 18px rgba(79, 70, 229, 0.35);
-      }
-
-      /* Stats */
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 20px;
-        margin-top: 10px;
-      }
-
-      .stat {
-        background: #f9fafb;
-        border-radius: 12px;
-        padding: 18px;
+      h2 {
+        color: #2c3e50;
         text-align: center;
-        border: 1px solid var(--border);
+        font-weight: bold;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
       }
 
-      .stat strong {
-        font-size: 22px;
-        display: block;
-        margin-bottom: 4px;
-        color: var(--primary);
+      h3 {
+        color: #34495e;
+        font-weight: bold;
+        margin-top: 25px;
+        border-left: 4px solid #3498db;
+        padding-left: 10px;
       }
 
-      .stat span {
-        font-size: 13px;
-        color: var(--text-light);
-      }
-
-      /* Tables */
       table {
         width: 100%;
         border-collapse: collapse;
-        margin-top: 16px;
-        font-size: 13px;
+        margin-top: 15px;
+        background: #ffffff;
       }
 
       th {
-        text-align: left;
-        padding: 12px;
-        background: #eef2ff;
-        color: #3730a3;
-        font-weight: 600;
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: white;
+        padding: 10px;
+        text-align: center;
+        font-size: 14px;
       }
 
       td {
-        padding: 10px 12px;
-        border-bottom: 1px solid var(--border);
+        padding: 9px;
+        border: 1px solid #e0e0e0;
+        text-align: center;
+        font-size: 13px;
       }
 
-      tr:hover td {
-        background: #fafafa;
+      tr:nth-child(even) {
+        background: #f8f9fa;
       }
 
-      /* Images */
       img {
         max-width: 100%;
-        margin-top: 16px;
-        border-radius: 12px;
-        border: 1px solid var(--border);
+        margin-top: 15px;
+        margin: 20px auto;
+        border-radius: 6px;
+        border: 1px solid #ddd;
       }
 
-      /* Rules Box */
       .rule {
-        background: #eef2ff;
-        border-left: 6px solid var(--primary);
-        padding: 16px;
-        border-radius: 10px;
-        font-size: 13px;
-        color: #312e81;
+        background: #eef6fc;
+        padding: 15px;
+        border-left: 6px solid #3498db;
+        margin-bottom: 20px;
+        border-radius: 6px;
+        font-size: 14px;
+        color: #2c3e50;
       }
 
-      /* Before After */
       .before-after {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 22px;
-        margin-top: 14px;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-bottom: 30px;
+        margin-top: 10px;
       }
 
       .before-after div {
         text-align: center;
-        padding: 12px;
-        border-radius: 12px;
-        background: #fafafa;
-        border: 1px solid var(--border);
+        background: #f9fbfd;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
       }
 
       .before-after strong {
         display: block;
         margin-bottom: 8px;
-        font-size: 14px;
+        color: #2c3e50;
       }
 
-      @media (max-width: 600px) {
-        .header h1 {
-          font-size: 26px;
-        }
+      button {
+        background: linear-gradient(135deg, #3498db, #1f78c1);
+        color: white;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      button:hover {
+        background: linear-gradient(135deg, #1f78c1, #155a8a);
+      }
+
+      input[type="file"],
+      input[type="text"] {
+        padding: 6px;
+        margin-left: 10px;
+      }
+
+      .center {
+        text-align: center;
       }
     </style>
   </head>
 
-  {% comment %} <body>
-    <div class="container">
-      <div class="header">
-        <h1>Exploratory Data Analysis</h1>
-        <p>Upload your dataset and get automated insights, visuals & cleaning</p>
-      </div>
-
-      <!-- Upload -->
-      <div class="card">
-        <h2>📂 Upload Dataset</h2>
-        <form method="POST" enctype="multipart/form-data" class="upload-box">
-          <div>
-            <label>CSV File</label>
-            <input type="file" name="file" required />
-          </div>
-          <div>
-            <label>Target Variable</label>
-            <input type="text" name="target" placeholder="e.g. SalePrice" required />
-          </div>
-          <div>
-            <button>Run Complete EDA</button>
-          </div>
-        </form>
-      </div>
-
-      {% if shape %}
-      <!-- Overview -->
-      <div class="card">
-        <h2>📊 Dataset Overview</h2>
-        <div class="stats">
-          <div class="stat">
-            <strong>{{ shape }}</strong>
-            <span>Rows × Columns</span>
-          </div>
-          <div class="stat">
-            <strong>{{ num_count }}</strong>
-            <span>Numerical Features</span>
-          </div>
-          <div class="stat">
-            <strong>{{ cat_count }}</strong>
-            <span>Categorical Features</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Target -->
-      <div class="card">
-        <h2>🎯 Target Distribution</h2>
-        <p style="font-size: 13px; color: var(--text-light)">{{ target_text }}</p>
-        <img src="{{ target_plot }}" />
-        {% if target_log %}
-        <h3>After Transformation</h3>
-        <img src="{{ target_log }}" />
-        {% endif %}
-      </div>
-
-      <!-- Missing Values -->
-      <div class="card">
-        <h2>🧩 Missing Values</h2>
-        <div class="rule">
-          Numerical → Mean / Median<br />
-          Categorical → Mode / Unknown
-        </div>
-        <h3>Before</h3>
-        <img src="{{ missing_plot }}" />
-        <h3>After</h3>
-        <img src="{{ missing_after_plot }}" />
-      </div>
-
-      <!-- Outliers -->
-      <div class="card">
-        <h2>🚨 Outlier Handling</h2>
-        <table>
-          <tr>
-            <th>Feature</th>
-            <th>Count</th>
-            <th>%</th>
-            <th>Decision</th>
-          </tr>
-          {% for r in outlier_table %}
-          <tr>
-            <td>{{ r.Feature }}</td>
-            <td>{{ r['Outlier Count'] }}</td>
-            <td>{{ r['Outlier %'] }}</td>
-            <td>{{ r.Decision }}</td>
-          </tr>
-          {% endfor %}
-        </table>
-      </div>
-      {% endif %}
-    </div>
-  </body> {% endcomment %}
-
-
-   <body>
+  <body>
     <!-- Upload Form -->
     <div class="card">
       <h2>CSV Exploratory Data Analysis</h2>
