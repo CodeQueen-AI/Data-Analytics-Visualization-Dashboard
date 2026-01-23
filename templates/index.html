@@ -3,37 +3,49 @@
   <head>
     <title>EDA Dashboard</title>
 
+    <!-- Google Font: Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <style>
       body {
-        font-family: "Segoe UI", Arial, sans-serif;
-        background: linear-gradient(135deg, #e3f2fd, #f4f6f9);
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #eef2f7, #f9fbff);
         margin: 30px;
+        color: #2c3e50;
       }
 
       .card {
         background: #ffffff;
-        padding: 25px;
+        padding: 28px;
         margin-bottom: 30px;
-        border-radius: 10px;
-        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
-        border-top: 6px solid #3498db;
+        border-radius: 14px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        border-top: 6px solid #4f8cff;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
       }
 
       h2 {
-        color: #2c3e50;
+        color: #1f2d3d;
         text-align: center;
-        font-weight: bold;
-        margin-bottom: 15px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
+        font-weight: 600;
+        margin-bottom: 18px;
+        letter-spacing: 0.5px;
       }
 
       h3 {
         color: #34495e;
-        font-weight: bold;
+        font-weight: 500;
         margin-top: 25px;
-        border-left: 4px solid #3498db;
-        padding-left: 10px;
+        border-left: 5px solid #4f8cff;
+        padding-left: 12px;
       }
 
       table {
@@ -41,43 +53,45 @@
         border-collapse: collapse;
         margin-top: 15px;
         background: #ffffff;
+        border-radius: 10px;
+        overflow: hidden;
       }
 
       th {
-        background: linear-gradient(135deg, #3498db, #2980b9);
+        background: linear-gradient(135deg, #4f8cff, #3b6fd8);
         color: white;
-        padding: 10px;
+        padding: 12px;
         text-align: center;
         font-size: 14px;
+        font-weight: 500;
       }
 
       td {
-        padding: 9px;
-        border: 1px solid #e0e0e0;
+        padding: 10px;
+        border-bottom: 1px solid #eef0f4;
         text-align: center;
         font-size: 13px;
       }
 
       tr:nth-child(even) {
-        background: #f8f9fa;
+        background: #f7f9fc;
       }
 
       img {
         max-width: 100%;
-        margin-top: 15px;
         margin: 20px auto;
-        border-radius: 6px;
-        border: 1px solid #ddd;
+        display: block;
+        border-radius: 10px;
+        border: 1px solid #e5e9f0;
       }
 
       .rule {
-        background: #eef6fc;
-        padding: 15px;
-        border-left: 6px solid #3498db;
+        background: #f1f6ff;
+        padding: 16px;
+        border-left: 6px solid #4f8cff;
         margin-bottom: 20px;
-        border-radius: 6px;
+        border-radius: 10px;
         font-size: 14px;
-        color: #2c3e50;
       }
 
       .before-after {
@@ -85,42 +99,45 @@
         grid-template-columns: 1fr 1fr;
         gap: 25px;
         margin-bottom: 30px;
-        margin-top: 10px;
       }
 
       .before-after div {
-        text-align: center;
-        background: #f9fbfd;
-        padding: 10px;
-        border-radius: 8px;
-        border: 1px solid #e0e0e0;
+        background: #f9fbff;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid #e5e9f0;
       }
 
       .before-after strong {
         display: block;
-        margin-bottom: 8px;
-        color: #2c3e50;
+        margin-bottom: 10px;
+        font-weight: 500;
       }
 
       button {
-        background: linear-gradient(135deg, #3498db, #1f78c1);
+        background: linear-gradient(135deg, #4f8cff, #3b6fd8);
         color: white;
-        padding: 12px 18px;
+        padding: 12px 22px;
         border: none;
-        border-radius: 6px;
+        border-radius: 10px;
         font-size: 14px;
         cursor: pointer;
-        font-weight: bold;
+        font-weight: 500;
+        transition: background 0.3s ease, transform 0.2s ease;
       }
 
       button:hover {
-        background: linear-gradient(135deg, #1f78c1, #155a8a);
+        background: linear-gradient(135deg, #3b6fd8, #2f5fc2);
+        transform: translateY(-2px);
       }
 
       input[type="file"],
       input[type="text"] {
-        padding: 6px;
-        margin-left: 10px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid #dce2ee;
+        font-family: "Poppins", sans-serif;
+        font-size: 13px;
       }
 
       .center {
@@ -138,19 +155,13 @@
         <input type="file" name="file" required /><br /><br />
 
         <strong>Target Variable:</strong>
-        <input
-          type="text"
-          name="target"
-          placeholder="e.g. SalePrice"
-          required
-        /><br /><br />
+        <input type="text" name="target" placeholder="e.g. SalePrice" required /><br /><br />
 
         <button>Run Complete EDA</button>
       </form>
     </div>
 
     {% if shape %}
-
     <!-- Dataset Overview -->
     <div class="card">
       <h2>Dataset Overview</h2>
@@ -285,7 +296,6 @@
         {% endfor %}
       </table>
     </div>
-
     {% endif %}
   </body>
 </html>
