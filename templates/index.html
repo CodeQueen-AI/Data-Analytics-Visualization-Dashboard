@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>EDA Dashboard</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #e3f2fd, #f4f6f9);
+        margin: 30px;
+      }
+
+      .card {
+        background: #ffffff;
+        padding: 25px;
+        margin-bottom: 30px;
+        border-radius: 10px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+        border-top: 6px solid #3498db;
+      }
+
+      h2 {
+        color: #2c3e50;
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      h3 {
+        color: #34495e;
+        font-weight: bold;
+        margin-top: 25px;
+        border-left: 4px solid #3498db;
+        padding-left: 10px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        background: #ffffff;
+      }
+
+      th {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: white;
+        padding: 10px;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      td {
+        padding: 9px;
+        border: 1px solid #e0e0e0;
+        text-align: center;
+        font-size: 13px;
+      }
+
+      tr:nth-child(even) {
+        background: #f8f9fa;
+      }
+
+      img {
+        max-width: 100%;
+        margin-top: 15px;
+        margin: 20px auto;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+      }
+
+      .rule {
+        background: #eef6fc;
+        padding: 15px;
+        border-left: 6px solid #3498db;
+        margin-bottom: 20px;
+        border-radius: 6px;
+        font-size: 14px;
+        color: #2c3e50;
+      }
+
+      .before-after {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-bottom: 30px;
+        margin-top: 10px;
+      }
+
+      .before-after div {
+        text-align: center;
+        background: #f9fbfd;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+      }
+
+      .before-after strong {
+        display: block;
+        margin-bottom: 8px;
+        color: #2c3e50;
+      }
+
+      button {
+        background: linear-gradient(135deg, #3498db, #1f78c1);
+        color: white;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      button:hover {
+        background: linear-gradient(135deg, #1f78c1, #155a8a);
+      }
+
+      input[type="file"],
+      input[type="text"] {
+        padding: 6px;
+        margin-left: 10px;
+      }
+
+      .center {
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Upload Form -->
+    <div class="card">
+      <h2>CSV Exploratory Data Analysis</h2>
+      <form method="POST" enctype="multipart/form-data" class="center">
+        <strong>Upload CSV:</strong>
+        <input type="file" name="file" required /><br /><br />
+
+        <strong>Target Variable:</strong>
+        <input
+          type="text"
+          name="target"
+          placeholder="e.g. SalePrice"
+          required
+        /><br /><br />
+
+        <button>Run Complete EDA</button>
+      </form>
+    </div>
+
+    {% if shape %}
+
+    <!-- Dataset Overview -->
+    <div class="card">
+      <h2>Dataset Overview</h2>
+      <div class="center">
+        Rows × Columns: <strong>{{ shape }}</strong><br />
+        Numerical Features: <strong>{{ num_count }}</strong><br />
+        Categorical Features: <strong>{{ cat_count }}</strong>
+      </div>
+    </div>
+
+    <!-- Target Distribution -->
+    <div class="card">
+      <h2>Target Distribution</h2>
+      <p class="center"><em>{{ target_text }}</em></p>
+      <img src="{{ target_plot }}" />
+      {% if target_log %}
+      <h3>After Transformation</h3>
+      <img src="{{ target_log }}" />
+      {% endif %}
+    </div>
+
+    <!-- Missing Values -->
+    <div class="card">
+      <h2>Missing Value Handling</h2>
+
+      <div class="rule">
+        <strong>Rules Used:</strong><br />
+        Numerical → Mean (symmetric), Median (skewed)<br />
+        Categorical → Mode (low cardinality), Unknown (high)
+      </div>
+
+      <h3>Before Handling</h3>
+      {% if missing_plot %}
+      <img src="{{ missing_plot }}" />
+      {% endif %}
+
+      <h3>After Handling</h3>
+      <img src="{{ missing_after_plot }}" />
+
+      <h3>Missing Values Proof</h3>
+      <table>
+        <tr>
+          <th>Feature</th>
+          <th>Missing Before</th>
+          <th>Missing After</th>
+        </tr>
+        {% for r in missing_proof_table %}
+        <tr>
+          <td>{{ r.Feature }}</td>
+          <td>{{ r.Before }}</td>
+          <td>{{ r.After }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <!-- Outliers -->
+    <div class="card">
+      <h2>Outlier Handling</h2>
+
+      <div class="rule">
+        <strong>Decision Rules:</strong><br />
+        &lt;1% → Drop | 1–5% → Cap | 5–15% → Keep/Log | &gt;15% → Keep
+      </div>
+
+      <table>
+        <tr>
+          <th>Feature</th>
+          <th>Outlier Count</th>
+          <th>Outlier %</th>
+          <th>Decision</th>
+        </tr>
+        {% for r in outlier_table %}
+        <tr>
+          <td>{{ r.Feature }}</td>
+          <td>{{ r["Outlier Count"] }}</td>
+          <td>{{ r["Outlier %"] }}</td>
+          <td>{{ r.Decision }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <!-- Outlier Proof -->
+    <div class="card">
+      <h2>Outlier Proof (Before vs After)</h2>
+
+      {% for p in outlier_plots %}
+      <h3>{{ p.feature }} — {{ p.decision }}</h3>
+      <div class="before-after">
+        <div>
+          <strong>Before</strong>
+          <img src="{{ p.before }}" />
+        </div>
+        <div>
+          <strong>After</strong>
+          <img src="{{ p.after }}" />
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Numerical vs Target -->
+    <div class="card">
+      <h2>Numerical vs Target</h2>
+      {% for p in num_target_plots %}
+      <img src="{{ p }}" />
+      {% endfor %}
+    </div>
+
+    <!-- Categorical vs Target -->
+    <div class="card">
+      <h2>Categorical vs Target</h2>
+      {% for v in violins %}
+      <img src="{{ v }}" />
+      {% endfor %}
+    </div>
+
+    <!-- Top Features -->
+    <div class="card">
+      <h2>Top 10 Important Features</h2>
+      <table>
+        <tr>
+          <th>Feature</th>
+          <th>Correlation</th>
+        </tr>
+        {% for r in top_features %}
+        <tr>
+          <td>{{ r.Feature }}</td>
+          <td>{{ r.Correlation }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    {% endif %}
+  </body>
+</html>
