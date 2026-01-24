@@ -3,7 +3,7 @@
   <head>
     <title>EDA Dashboard</title>
 
-    <!-- Google Font -->
+    <!-- Google Font: Poppins -->
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
@@ -12,9 +12,9 @@
     <style>
       body {
         font-family: "Poppins", sans-serif;
-        background: linear-gradient(135deg, #f2f6fb, #ffffff);
+        background: linear-gradient(135deg, #eef2f7, #f9fbff);
         margin: 30px;
-        color: #0a2540;
+        color: black;
       }
 
       .card {
@@ -23,7 +23,7 @@
         margin-bottom: 30px;
         border-radius: 14px;
         box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-        border-top: 6px solid #0a2540;
+        border-top: 6px solid #8612a9;
         transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
 
@@ -33,7 +33,7 @@
       }
 
       h2 {
-        color: #0a2540;
+        color: #1f2d3d;
         text-align: center;
         font-weight: 600;
         margin-bottom: 18px;
@@ -41,10 +41,10 @@
       }
 
       h3 {
-        color: #1f3b5c;
+        color: #34495e;
         font-weight: 500;
         margin-top: 25px;
-        border-left: 5px solid #0a2540;
+        border-left: 5px solid #8612a9;
         padding-left: 12px;
       }
 
@@ -58,7 +58,7 @@
       }
 
       th {
-        background: linear-gradient(135deg, #0a2540, #1f3b5c);
+        background: linear-gradient(135deg, #ff4fbc, #3b6fd8);
         color: white;
         padding: 12px;
         text-align: center;
@@ -74,7 +74,7 @@
       }
 
       tr:nth-child(even) {
-        background: #f2f6fb;
+        background: #f7f9fc;
       }
 
       img {
@@ -86,9 +86,9 @@
       }
 
       .rule {
-        background: #f2f6fb;
+        background: #f1f6ff;
         padding: 16px;
-        border-left: 6px solid #0a2540;
+        border-left: 6px solid #4f8cff;
         margin-bottom: 20px;
         border-radius: 10px;
         font-size: 14px;
@@ -112,11 +112,10 @@
         display: block;
         margin-bottom: 10px;
         font-weight: 500;
-        color: #0a2540;
       }
 
       button {
-        background: linear-gradient(135deg, #0a2540, #1f3b5c);
+        background: linear-gradient(135deg, #4f8cff, #3b6fd8);
         color: white;
         padding: 12px 22px;
         border: none;
@@ -124,11 +123,11 @@
         font-size: 14px;
         cursor: pointer;
         font-weight: 500;
-        transition: transform 0.2s ease, background 0.3s ease;
+        transition: background 0.3s ease, transform 0.2s ease;
       }
 
       button:hover {
-        background: linear-gradient(135deg, #061a2f, #0a2540);
+        background: linear-gradient(135deg, #3b6fd8, #2f5fc2);
         transform: translateY(-2px);
       }
 
@@ -190,16 +189,19 @@
 
       <div class="rule">
         <strong>Rules Used:</strong><br />
-        Numerical → Mean / Median<br />
-        Categorical → Mode / Unknown
+        Numerical → Mean (symmetric), Median (skewed)<br />
+        Categorical → Mode (low cardinality), Unknown (high)
       </div>
 
       <h3>Before Handling</h3>
+      {% if missing_plot %}
       <img src="{{ missing_plot }}" />
+      {% endif %}
 
       <h3>After Handling</h3>
       <img src="{{ missing_after_plot }}" />
 
+      <h3>Missing Values Proof</h3>
       <table>
         <tr>
           <th>Feature</th>
@@ -216,6 +218,86 @@
       </table>
     </div>
 
+    <!-- Outliers -->
+    <div class="card">
+      <h2>Outlier Handling</h2>
+
+      <div class="rule">
+        <strong>Decision Rules:</strong><br />
+        &lt;1% → Drop | 1–5% → Cap | 5–15% → Keep/Log | &gt;15% → Keep
+      </div>
+
+      <table>
+        <tr>
+          <th>Feature</th>
+          <th>Outlier Count</th>
+          <th>Outlier %</th>
+          <th>Decision</th>
+        </tr>
+        {% for r in outlier_table %}
+        <tr>
+          <td>{{ r.Feature }}</td>
+          <td>{{ r["Outlier Count"] }}</td>
+          <td>{{ r["Outlier %"] }}</td>
+          <td>{{ r.Decision }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <!-- Outlier Proof -->
+    <div class="card">
+      <h2>Outlier Proof (Before vs After)</h2>
+
+      {% for p in outlier_plots %}
+      <h3>{{ p.feature }} — {{ p.decision }}</h3>
+      <div class="before-after">
+        <div>
+          <strong>Before</strong>
+          <img src="{{ p.before }}" />
+        </div>
+        <div>
+          <strong>After</strong>
+          <img src="{{ p.after }}" />
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Numerical vs Target -->
+    <div class="card">
+      <h2>Numerical vs Target</h2>
+      {% for p in num_target_plots %}
+      <img src="{{ p }}" />
+      {% endfor %}
+    </div>
+
+    <!-- Categorical vs Target -->
+    <div class="card">
+      <h2>Categorical vs Target</h2>
+      {% for v in violins %}
+      <img src="{{ v }}" />
+      {% endfor %}
+    </div>
+
+    <!-- Top Features -->
+    <div class="card">
+      <h2>Top 10 Important Features</h2>
+      <table>
+        <tr>
+          <th>Feature</th>
+          <th>Correlation</th>
+        </tr>
+        {% for r in top_features %}
+        <tr>
+          <td>{{ r.Feature }}</td>
+          <td>{{ r.Correlation }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
     {% endif %}
   </body>
-</html>
+</html> 
+
+
