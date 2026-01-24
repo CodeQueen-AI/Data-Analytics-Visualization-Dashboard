@@ -1,15 +1,9 @@
-Achha 👍 samajh gayi, Code Queen 💙
-ye **EDA Dashboard** ke liye **small & simple README.md** hai 👇
-
----
-
-## 📊 EDA Dashboard (Exploratory Data Analysis)
+# 📊 EDA Dashboard (Exploratory Data Analysis)
 
 ### 📌 About
 
-This **EDA Dashboard** is a web-based tool built using **Python (Flask)** that helps users **analyze and understand CSV datasets visually** before applying Machine Learning.
+This **EDA Dashboard** is a web-based tool built using **Python (Flask)** that helps users **analyze and understand CSV datasets visually** before applying Machine Learning
 
----
 
 ### 🚀 Features
 
@@ -22,7 +16,7 @@ This **EDA Dashboard** is a web-based tool built using **Python (Flask)** that h
 * Feature vs target analysis
 * Clean and modern UI dashboard
 
----
+
 
 ### 🛠️ Tech Stack
 
@@ -32,7 +26,7 @@ This **EDA Dashboard** is a web-based tool built using **Python (Flask)** that h
 * Matplotlib, Seaborn
 * HTML, CSS (Poppins Font)
 
----
+
 
 ### ▶️ How it works
 
@@ -41,7 +35,6 @@ This **EDA Dashboard** is a web-based tool built using **Python (Flask)** that h
 3. Dashboard automatically performs **EDA**
 4. Results are shown as charts & tables
 
----
 
 ### 🎯 Purpose
 
@@ -50,19 +43,3 @@ EDA Dashboard helps in:
 * Understanding data structure
 * Cleaning data
 * Making better ML decisions
-
----
-
-### 🧠 One-line summary
-
-> **EDA Dashboard visually explores and prepares data for Machine Learning.**
-
----
-
-Agar chaho to next step mein:
-
-* 🔥 **GitHub-ready professional README**
-* 🔥 **Screenshots section**
-* 🔥 **Future improvements section**
-
-bhi bana dete hain 👑
