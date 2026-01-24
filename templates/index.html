@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% comment %} <!DOCTYPE html>
 <html>
   <head>
     <title>EDA Dashboard</title>
@@ -296,6 +296,228 @@
         {% endfor %}
       </table>
     </div>
+    {% endif %}
+  </body>
+</html> {% endcomment %}
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>EDA Dashboard</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #f2f6fb, #ffffff);
+        margin: 30px;
+        color: #0a2540;
+      }
+
+      .card {
+        background: #ffffff;
+        padding: 28px;
+        margin-bottom: 30px;
+        border-radius: 14px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        border-top: 6px solid #0a2540;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        color: #0a2540;
+        text-align: center;
+        font-weight: 600;
+        margin-bottom: 18px;
+        letter-spacing: 0.5px;
+      }
+
+      h3 {
+        color: #1f3b5c;
+        font-weight: 500;
+        margin-top: 25px;
+        border-left: 5px solid #0a2540;
+        padding-left: 12px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        background: #ffffff;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      th {
+        background: linear-gradient(135deg, #0a2540, #1f3b5c);
+        color: white;
+        padding: 12px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #eef0f4;
+        text-align: center;
+        font-size: 13px;
+      }
+
+      tr:nth-child(even) {
+        background: #f2f6fb;
+      }
+
+      img {
+        max-width: 100%;
+        margin: 20px auto;
+        display: block;
+        border-radius: 10px;
+        border: 1px solid #e5e9f0;
+      }
+
+      .rule {
+        background: #f2f6fb;
+        padding: 16px;
+        border-left: 6px solid #0a2540;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        font-size: 14px;
+      }
+
+      .before-after {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-bottom: 30px;
+      }
+
+      .before-after div {
+        background: #f9fbff;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid #e5e9f0;
+      }
+
+      .before-after strong {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 500;
+        color: #0a2540;
+      }
+
+      button {
+        background: linear-gradient(135deg, #0a2540, #1f3b5c);
+        color: white;
+        padding: 12px 22px;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: transform 0.2s ease, background 0.3s ease;
+      }
+
+      button:hover {
+        background: linear-gradient(135deg, #061a2f, #0a2540);
+        transform: translateY(-2px);
+      }
+
+      input[type="file"],
+      input[type="text"] {
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid #dce2ee;
+        font-family: "Poppins", sans-serif;
+        font-size: 13px;
+      }
+
+      .center {
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Upload Form -->
+    <div class="card">
+      <h2>CSV Exploratory Data Analysis</h2>
+      <form method="POST" enctype="multipart/form-data" class="center">
+        <strong>Upload CSV:</strong>
+        <input type="file" name="file" required /><br /><br />
+
+        <strong>Target Variable:</strong>
+        <input type="text" name="target" placeholder="e.g. SalePrice" required /><br /><br />
+
+        <button>Run Complete EDA</button>
+      </form>
+    </div>
+
+    {% if shape %}
+    <!-- Dataset Overview -->
+    <div class="card">
+      <h2>Dataset Overview</h2>
+      <div class="center">
+        Rows × Columns: <strong>{{ shape }}</strong><br />
+        Numerical Features: <strong>{{ num_count }}</strong><br />
+        Categorical Features: <strong>{{ cat_count }}</strong>
+      </div>
+    </div>
+
+    <!-- Target Distribution -->
+    <div class="card">
+      <h2>Target Distribution</h2>
+      <p class="center"><em>{{ target_text }}</em></p>
+      <img src="{{ target_plot }}" />
+      {% if target_log %}
+      <h3>After Transformation</h3>
+      <img src="{{ target_log }}" />
+      {% endif %}
+    </div>
+
+    <!-- Missing Values -->
+    <div class="card">
+      <h2>Missing Value Handling</h2>
+
+      <div class="rule">
+        <strong>Rules Used:</strong><br />
+        Numerical → Mean / Median<br />
+        Categorical → Mode / Unknown
+      </div>
+
+      <h3>Before Handling</h3>
+      <img src="{{ missing_plot }}" />
+
+      <h3>After Handling</h3>
+      <img src="{{ missing_after_plot }}" />
+
+      <table>
+        <tr>
+          <th>Feature</th>
+          <th>Missing Before</th>
+          <th>Missing After</th>
+        </tr>
+        {% for r in missing_proof_table %}
+        <tr>
+          <td>{{ r.Feature }}</td>
+          <td>{{ r.Before }}</td>
+          <td>{{ r.After }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
     {% endif %}
   </body>
 </html>
